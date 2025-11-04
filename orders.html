@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Place Order</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container mt-5">
+    <h3>Place an Order</h3>
+    
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="alert alert-success">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+    
+    <form method="POST" action="{{ url_for('order') }}">
+      <div class="form-group">
+        <label for="student_name">Student Name</label>
+        <input type="text" class="form-control" id="student_name" name="student_name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="item_id">Item</label>
+        <select class="form-control" id="item_id" name="item_id" required>
+          {% for item in items %}
+            <option value="{{ item['ProductId'] }}">{{ item['ProductName'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="quantity">Quantity</label>
+        <input type="number" min="1" class="form-control" id="quantity" name="quantity" required>
+      </div>
+      
+      <button type="submit" class="btn btn-primary">Order</button>
+    </form>
+    
+    <a href="{{ url_for('user_home') }}" class="btn btn-link mt-2">Back</a>
+  </div>
+</body>
+</html>
+

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Staff Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+ <div class="container mt-5">
+   <h2>Welcome, Staff!</h2>
+   <a href="{{ url_for('staff_orders') }}" class="btn btn-warning m-2">Process Orders</a>
+   <a href="{{ url_for('staff_prints') }}" class="btn btn-info m-2">Process Print Requests</a>
+ </div>
+</body>
+</html>
+
